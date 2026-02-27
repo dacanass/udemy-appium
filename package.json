@@ -15,12 +15,13 @@
   },
   "scripts": {
     "emu:list": "emulator -list-avds",
-    "appium:drivers": "appium driver list --installed",
     "emu:start": "emulator -avd Pixel_9",
+    "appium:drivers": "appium driver list --installed",
     "adb:devices": "adb devices",
     "appium:start": "npx appium",
     "server": "npx appium",
     "test": "wdio run ./wdio.conf.js",
-    "test:sample": "wdio run ./wdio.conf.js --spec ./test/specs/sample.js"
+    "test:sample": "wdio run ./wdio.conf.js --spec ./test/specs/sample.js",
+    "test:excercise1": "wdio run ./wdio.conf.js --spec ./test/specs/exercise-text-input.spec.js"
   }
 }

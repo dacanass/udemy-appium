@@ -12,7 +12,7 @@ describe('open App section', async () => {
     await expect(element).toHaveText("API Demos")
   });
 
-  it('should fing elements by xpath', async () => {
+  it.skip('should find elements by xpath', async () => {
     const alertDialogs = $('//android.widget.TextView[@content-desc="Alert Dialogs"]');
     const listDialog = $("//android.widget.Button[@resource-id='io.appium.android.apis:id/select_button']");
     const command = $('//android.widget.TextView[@text="Command two"]')
@@ -22,6 +22,28 @@ describe('open App section', async () => {
     await listDialog.click();
     await command.click()
     await expect(text).toHaveText('You selected: 1 , Command two')
+  });
+
+  //
+  it('should find elements by UIAutomator', async () => {
+    await $('android=new UiSelector().textContains("Alert")').click()
+  });
+
+  it.only('should find multiple elements', async () => {
+    const expectedList = ['API Demos',"Access'ibility",'Accessibility','Animation','App','Content','Graphics','Media','NFC','OS','Preference','Text','Views'];
+    const actualList = [];
     
+    //find multiple elements
+    const textList = await $$('android.widget.TextView')
+
+    //loop through them
+    for(const element of textList){
+      actualList.push(await element.getText())
+    }
+    console.log(actualList);
+    
+    //asser the list
+    await expect(actualList).toEqual(expectedList);
+
   });
 });

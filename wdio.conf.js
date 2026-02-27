@@ -56,7 +56,7 @@ export const config = {
         // platformName: 'Android',
         "appium:platformName": 'Android',
         'appium:platformVersion': '16',
-        'appium:deviceName': 'Pixel 9',
+        'appium:deviceName': 'Pixel_9',
         'appium:automationName': 'UiAutomator2',
         'appium:app': path.join(process.cwd(), 'app/android/ApiDemos-debug.apk'),
     }],
